@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pustika's Sky Sanctuary — New Chapter 2027</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Welcome Overlay -->
+    <div id="welcome-overlay" class="welcome-overlay">
+      <div>
+        <div class="eyebrow">NEW CHAPTER · 2027</div>
+        <h1 class="cursive-name">Pustika</h1>
+      </div>
+
+      <div class="welcome-card">
+        <img
+          src="./assets/photos/portrait.jpg"
+          alt="Pustika"
+          style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid #ffd485;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,0.35);"
+        />
+        <h2>Let's walk into your strongest year yet</h2>
+        <p>
+          Twelve chapters of healing, courage, and quiet power above the clouds.
+          Every lantern you light brings you closer to your brightest dawn.
+          Your little black cat is waiting by the plaza—tap below whenever you're ready.
+        </p>
+        <div class="welcome-actions">
+          <button id="btn-enter" class="btn-primary">Enter Your Sky Sanctuary</button>
+          <button id="btn-welcome-music" class="btn-ghost">🎵 Play Ambient Music</button>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        Walk: WASD / Arrow keys or click on the plaza · Orbit: Drag · Interact: E
+      </div>
+    </div>
+
+    <!-- Main HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top-left">
+        <button id="btn-things" class="pill-btn" title="Things to do">
+          <span id="progress-label">0 of 12</span>
+          <span class="progress-bar-wrap"><span id="progress-fill" class="progress-bar-fill"></span></span>
+          <span>Things to do ▾</span>
+        </button>
+
+        <div id="things-menu" class="things-menu hidden hud-panel">
+          <button id="act-fire" class="things-item">
+            <span>🔥 Sit &amp; Let Go by the Fire</span>
+            <span id="done-fire" class="done-badge hidden">done</span>
+          </button>
+          <button id="act-boat" class="things-item">
+            <span>⛵ Sail on the Clouds</span>
+            <span id="done-boat" class="done-badge hidden">done</span>
+          </button>
+          <button id="act-sky" class="things-item">
+            <span>✨ Draw on the Sky</span>
+            <span id="done-sky" class="done-badge hidden">done</span>
+          </button>
+          <button id="act-jar" class="things-item">
+            <span>💌 Open Strength Jar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <button id="btn-pose" class="pill-btn" title="Celebrate or hug">😊 Dance or Hug</button>
+        <button id="btn-music" class="pill-btn" title="Toggle music">🎵 Music Off</button>
+        <button id="btn-menu" class="pill-btn" title="Menu">☰ Menu</button>
+      </div>
+
+      <div id="pose-popover" class="pose-popover hidden hud-panel">
+        <button id="btn-dance" class="pill-btn">💃 Dance</button>
+        <button id="btn-hug" class="pill-btn">🤗 Comfort Hug</button>
+      </div>
+
+      <div class="hud-right-rail">
+        <button id="btn-map" class="rail-btn" title="Map: See all 12 chapters">🗺️</button>
+        <button id="btn-photo" class="rail-btn" title="Take a postcard photo">📸</button>
+        <button id="btn-letter" class="rail-btn" title="Read letter for Pustika">💌</button>
+      </div>
+
+      <div id="action-cta-wrap" class="hud-bottom-right hidden">
+        <button id="btn-context-action" class="action-cta">
+          <span id="context-label">Ring the Bell</span>
+          <span class="key-badge">E</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sky Draw Overlay -->
+    <div id="sky-draw-overlay" class="sky-draw-overlay hidden">
+      <canvas id="sky-draw-canvas"></canvas>
+      <div class="sky-draw-bar">
+        <span>✨ Drag to draw stars &amp; wishes on the sky</span>
+        <button id="btn-sky-clear" class="btn-ghost">Clear</button>
+        <button id="btn-sky-done" class="btn-primary">Done</button>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-card" class="modal-card"></div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
